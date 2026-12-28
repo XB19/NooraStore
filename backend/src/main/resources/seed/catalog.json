@@ -1,0 +1,297 @@
+{
+  "categories": [
+    {
+      "slug": "tissus",
+      "name": "Tissus",
+      "parent": null,
+      "image": "rouleaux-tissus"
+    },
+    {
+      "slug": "vetements",
+      "name": "Vêtements",
+      "parent": null,
+      "image": "robe-wax-femme"
+    },
+    {
+      "slug": "accessoires",
+      "name": "Accessoires",
+      "parent": null,
+      "image": "sac-kente"
+    },
+    {
+      "slug": "vetements-homme",
+      "name": "Homme",
+      "parent": "vetements",
+      "image": "ensemble-brode-homme"
+    },
+    {
+      "slug": "vetements-femme",
+      "name": "Femme",
+      "parent": "vetements",
+      "image": "femmes-ceremonie"
+    },
+    {
+      "slug": "vetements-enfants",
+      "name": "Enfants",
+      "parent": "vetements",
+      "image": "enfants-duo"
+    }
+  ],
+  "products": [
+    {
+      "slug": "wax-hollandais-6-yards",
+      "name": "Wax hollandais 6 yards",
+      "category": "tissus",
+      "price": 28000,
+      "oldPrice": 35000,
+      "lengthM": 5.5,
+      "badge": "Promo",
+      "featured": true,
+      "description": "Wax hollandais authentique, coupe de 6 yards (≈5,5 m), coloris vifs et tenue impeccable au lavage.",
+      "images": [
+        "wax-hollandais",
+        "wax-premium"
+      ]
+    },
+    {
+      "slug": "pagne-wax-fancy-imprime",
+      "name": "Pagne wax fancy imprimé",
+      "category": "tissus",
+      "price": 6500,
+      "oldPrice": null,
+      "lengthM": 5.5,
+      "badge": null,
+      "featured": false,
+      "description": "Wax fancy imprimé, l'option accessible pour un usage quotidien, coupe de 6 yards (≈5,5 m).",
+      "images": [
+        "wax-premium",
+        "pagne-batik"
+      ]
+    },
+    {
+      "slug": "wax-premium-6-yards",
+      "name": "Wax Premium 6 yards",
+      "category": "tissus",
+      "price": 16000,
+      "oldPrice": null,
+      "lengthM": 5.5,
+      "badge": null,
+      "featured": false,
+      "description": "Notre wax premium, tissage serré et couleurs éclatantes, coupe de 6 yards (≈5,5 m).",
+      "images": [
+        "wax-premium",
+        "wax-hollandais"
+      ]
+    },
+    {
+      "slug": "bazin-riche-brode",
+      "name": "Bazin riche brodé",
+      "category": "tissus",
+      "price": 34000,
+      "oldPrice": null,
+      "lengthM": 9.1,
+      "badge": "Nouveau",
+      "featured": false,
+      "description": "Bazin riche brodé main, coupon de 10 yards (≈9,1 m), tissu damassé haut de gamme pour grand boubou.",
+      "images": [
+        "rouleaux-tissus",
+        "wax-hollandais"
+      ]
+    },
+    {
+      "slug": "pagne-batik-teint-main",
+      "name": "Pagne batik teint main",
+      "category": "tissus",
+      "price": 12000,
+      "oldPrice": null,
+      "lengthM": 1.8,
+      "badge": null,
+      "featured": true,
+      "description": "Pagne batik indigo teint à la main, motifs uniques, pièce de 2 yards (≈1,8 m), idéal pour une tenue de cérémonie.",
+      "images": [
+        "pagne-batik",
+        "rouleaux-tissus"
+      ]
+    },
+    {
+      "slug": "rouleau-kente-tisse-main",
+      "name": "Rouleau kenté tissé main",
+      "category": "tissus",
+      "price": 65000,
+      "oldPrice": null,
+      "lengthM": 7.3,
+      "badge": "Nouveau",
+      "featured": false,
+      "description": "Rouleau de kenté tissé à la main selon la tradition, pièce de 8 yards (≈7,3 m), pièce d'exception pour vos grandes occasions.",
+      "images": [
+        "rouleaux-tissus",
+        "pagne-batik"
+      ]
+    },
+    {
+      "slug": "ensemble-brode",
+      "name": "Ensemble brodé",
+      "category": "vetements-homme",
+      "price": 28500,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": true,
+      "description": "Ensemble homme brodé main, coupe ajustée, parfait pour les grandes cérémonies.",
+      "images": [
+        "ensemble-brode-homme",
+        "homme-imprime"
+      ]
+    },
+    {
+      "slug": "chemise-imprimee-wax",
+      "name": "Chemise imprimée wax",
+      "category": "vetements-homme",
+      "price": 15000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": false,
+      "description": "Chemise homme en wax imprimé, coupe droite, idéale pour le bureau ou le week-end.",
+      "images": [
+        "homme-imprime",
+        "ensemble-brode-homme"
+      ]
+    },
+    {
+      "slug": "grand-boubou-brode",
+      "name": "Grand boubou brodé",
+      "category": "vetements-homme",
+      "price": 38000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": "Nouveau",
+      "featured": false,
+      "description": "Grand boubou trois pièces en bazin riche, broderie fine main, tenue de cérémonie par excellence.",
+      "images": [
+        "ensemble-brode-homme",
+        "homme-imprime"
+      ]
+    },
+    {
+      "slug": "costume-trois-pieces-wax",
+      "name": "Costume trois pièces wax",
+      "category": "vetements-homme",
+      "price": 45000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": false,
+      "description": "Costume trois pièces confectionné en wax, coupe moderne pour bureau et cérémonies.",
+      "images": [
+        "homme-imprime",
+        "ensemble-brode-homme"
+      ]
+    },
+    {
+      "slug": "robe-wax-sur-mesure",
+      "name": "Robe wax sur-mesure",
+      "category": "vetements-femme",
+      "price": 22000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": true,
+      "description": "Robe wax confectionnée sur-mesure par notre atelier, selon vos mensurations.",
+      "images": [
+        "robe-wax-femme",
+        "femme-portrait"
+      ]
+    },
+    {
+      "slug": "ensemble-deux-pieces-ceremonie",
+      "name": "Ensemble deux pièces cérémonie",
+      "category": "vetements-femme",
+      "price": 26000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": "Nouveau",
+      "featured": false,
+      "description": "Ensemble deux pièces pour vos cérémonies, tissu wax haut de gamme.",
+      "images": [
+        "femmes-ceremonie",
+        "robe-wax-femme"
+      ]
+    },
+    {
+      "slug": "tenue-tradi-couture",
+      "name": "Tenue tradi-couture",
+      "category": "vetements-femme",
+      "price": 24000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": false,
+      "description": "Tenue tradi-couture confectionnée par nos artisans, coupe moderne et tissu traditionnel.",
+      "images": [
+        "femme-portrait",
+        "femmes-ceremonie"
+      ]
+    },
+    {
+      "slug": "ensemble-wax-enfant",
+      "name": "Ensemble wax enfant",
+      "category": "vetements-enfants",
+      "price": 7500,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": true,
+      "description": "Ensemble wax pour enfant, confortable et coloré, disponible en plusieurs tailles.",
+      "images": [
+        "ensemble-enfant",
+        "enfants-duo"
+      ]
+    },
+    {
+      "slug": "robe-fillette-ceremonie",
+      "name": "Robe fillette cérémonie",
+      "category": "vetements-enfants",
+      "price": 8500,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": false,
+      "description": "Robe fillette pour les grandes occasions, tissu wax doux et coupe confortable.",
+      "images": [
+        "enfants-duo",
+        "ensemble-enfant"
+      ]
+    },
+    {
+      "slug": "sac-a-main-kente",
+      "name": "Sac à main kenté",
+      "category": "accessoires",
+      "price": 9000,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": "Nouveau",
+      "featured": true,
+      "description": "Sac à main en tissu kenté, doublure intérieure et fermeture zip.",
+      "images": [
+        "sac-kente",
+        "rouleaux-tissus"
+      ]
+    },
+    {
+      "slug": "foulard-imprime-wax",
+      "name": "Foulard imprimé wax",
+      "category": "accessoires",
+      "price": 4500,
+      "oldPrice": null,
+      "lengthM": null,
+      "badge": null,
+      "featured": false,
+      "description": "Foulard imprimé wax, léger et polyvalent, à porter en toute saison.",
+      "images": [
+        "rouleaux-tissus",
+        "sac-kente"
+      ]
+    }
+  ]
+}

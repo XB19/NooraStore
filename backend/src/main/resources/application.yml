@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: noora-store
+  config:
+    # .env à la racine du projet (le backend se lance depuis backend/)
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:noora_store_spring}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # le schéma appartient à Flyway
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 14d
+      cookie:
+        max-age: 14d
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+
+noora:
+  storage:
+    location: ${UPLOAD_DIR:uploads}
+  admin:
+    username: ${ADMIN_USERNAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  seed-demo-data: ${SEED_DEMO_DATA:false}
