@@ -87,7 +87,7 @@ Les tests du backend vident la base `DB_TEST_NAME` à chaque exécution.
 ## Version vitrine (Vercel)
 
 Une version sans serveur ni base de données : catalogue intégré au site, commande et contact par WhatsApp.
-`vercel.json` contient toute la configuration ; chaque envoi sur `master` met le site à jour.
+Sur Vercel, le dossier racine du projet est `frontend` et `frontend/vercel.json` contient la configuration ; chaque envoi sur `master` met le site à jour.
 
 Après une modification des produits, serveur démarré :
 
