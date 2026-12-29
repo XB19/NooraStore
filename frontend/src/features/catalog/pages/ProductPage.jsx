@@ -7,8 +7,9 @@ import PageHeader from '@/shared/components/PageHeader'
 import PageStatus from '@/shared/components/PageStatus'
 import Price from '@/shared/components/Price'
 import { useApi } from '@/shared/hooks/useApi'
-import { CONTACT } from '@/shared/utils/contactInfo'
+import { CONTACT, whatsappOrderLink } from '@/shared/utils/contactInfo'
 import { formatNumber, formatPrice } from '@/shared/utils/format'
+import { IS_SHOWCASE } from '@/showcase/isShowcase'
 import { catalogApi } from '../catalogApi'
 import { categoryBreadcrumb } from '../categoryBreadcrumb'
 import ProductGallery from '../components/ProductGallery'
@@ -39,10 +40,16 @@ export default function ProductPage() {
           )}
           {product.description && <p className="pd-desc">{product.description}</p>}
           <div className="pd-actions">
-            <button type="button" className="btn btn-dark" onClick={() => addToCart(product)}>Ajouter au panier</button>
-            <button type="button" className="btn btn-outline" onClick={() => toggleFavorite(product.id)}>
-              <Icon name="heart" filled={favorite} />{favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-            </button>
+            {IS_SHOWCASE ? (
+              <a href={whatsappOrderLink(product)} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><Icon name="chat" />Commander sur WhatsApp</a>
+            ) : (
+              <>
+                <button type="button" className="btn btn-dark" onClick={() => addToCart(product)}>Ajouter au panier</button>
+                <button type="button" className="btn btn-outline" onClick={() => toggleFavorite(product.id)}>
+                  <Icon name="heart" filled={favorite} />{favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+                </button>
+              </>
+            )}
           </div>
           <ul className="pd-notes">
             <li><Icon name="truck" />Livraison sous 24h à Lomé et environs</li>

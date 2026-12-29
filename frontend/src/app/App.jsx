@@ -25,6 +25,7 @@ import ConfirmationPage from '@/features/orders/pages/ConfirmationPage'
 import OrdersPage from '@/features/orders/pages/OrdersPage'
 import AdminLayout from '@/layouts/AdminLayout'
 import PublicLayout from '@/layouts/PublicLayout'
+import { IS_SHOWCASE } from '@/showcase/isShowcase'
 import NotFoundPage from './NotFoundPage'
 import ScrollToTop from './ScrollToTop'
 
@@ -37,39 +38,44 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="catalogue" element={<CataloguePage />} />
           <Route path="produit/:slug" element={<ProductPage />} />
-          <Route path="compte/connexion" element={<LoginPage />} />
-          <Route path="compte/inscription" element={<RegisterPage />} />
-
-          <Route element={<RequireAuth />}>
-            <Route path="favoris" element={<FavoritesPage />} />
-            <Route path="panier" element={<CartPage />} />
-            <Route path="commander" element={<CheckoutPage />} />
-            <Route path="commande/:orderId/confirmation" element={<ConfirmationPage />} />
-            <Route path="mes-commandes" element={<OrdersPage />} />
-          </Route>
+          {!IS_SHOWCASE && (
+            <>
+              <Route path="compte/connexion" element={<LoginPage />} />
+              <Route path="compte/inscription" element={<RegisterPage />} />
+              <Route element={<RequireAuth />}>
+                <Route path="favoris" element={<FavoritesPage />} />
+                <Route path="panier" element={<CartPage />} />
+                <Route path="commander" element={<CheckoutPage />} />
+                <Route path="commande/:orderId/confirmation" element={<ConfirmationPage />} />
+                <Route path="mes-commandes" element={<OrdersPage />} />
+              </Route>
+            </>
+          )}
 
           <Route path=":slug" element={<CategoryPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
-        <Route path="gestion" element={<RequireAuth adminOnly />}>
-          <Route element={<AdminLayout />}>
-            <Route index element={<DashboardPage />} />
-            <Route path="produits" element={<ProductListPage />} />
-            <Route path="produits/nouveau" element={<ProductFormPage key="new" />} />
-            <Route path="produits/:id/modifier" element={<ProductFormPage key="edit" />} />
-            <Route path="produits/:id/supprimer" element={<ProductDeletePage />} />
-            <Route path="categories" element={<CategoryListPage />} />
-            <Route path="categories/nouvelle" element={<CategoryFormPage key="new" />} />
-            <Route path="categories/:id/modifier" element={<CategoryFormPage key="edit" />} />
-            <Route path="categories/:id/supprimer" element={<CategoryDeletePage />} />
-            <Route path="commandes" element={<AdminOrderListPage />} />
-            <Route path="commandes/:id" element={<AdminOrderDetailPage />} />
-            <Route path="messages" element={<MessageListPage />} />
-            <Route path="messages/:id" element={<MessageDetailPage />} />
-            <Route path="messages/:id/supprimer" element={<MessageDeletePage />} />
+        {!IS_SHOWCASE && (
+          <Route path="gestion" element={<RequireAuth adminOnly />}>
+            <Route element={<AdminLayout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="produits" element={<ProductListPage />} />
+              <Route path="produits/nouveau" element={<ProductFormPage key="new" />} />
+              <Route path="produits/:id/modifier" element={<ProductFormPage key="edit" />} />
+              <Route path="produits/:id/supprimer" element={<ProductDeletePage />} />
+              <Route path="categories" element={<CategoryListPage />} />
+              <Route path="categories/nouvelle" element={<CategoryFormPage key="new" />} />
+              <Route path="categories/:id/modifier" element={<CategoryFormPage key="edit" />} />
+              <Route path="categories/:id/supprimer" element={<CategoryDeletePage />} />
+              <Route path="commandes" element={<AdminOrderListPage />} />
+              <Route path="commandes/:id" element={<AdminOrderDetailPage />} />
+              <Route path="messages" element={<MessageListPage />} />
+              <Route path="messages/:id" element={<MessageDetailPage />} />
+              <Route path="messages/:id/supprimer" element={<MessageDeletePage />} />
+            </Route>
           </Route>
-        </Route>
+        )}
       </Routes>
     </>
   )

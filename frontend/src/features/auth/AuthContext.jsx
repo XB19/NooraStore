@@ -1,14 +1,16 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { setUnauthorizedHandler } from '@/shared/api/client'
+import { IS_SHOWCASE } from '@/showcase/isShowcase'
 import { authApi } from './authApi'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!IS_SHOWCASE)
 
   useEffect(() => {
+    if (IS_SHOWCASE) return
     setUnauthorizedHandler(() => setUser(null))
     authApi.me()
       .then(setUser, () => setUser(null))

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CONTACT } from '@/shared/utils/contactInfo'
+import { IS_SHOWCASE } from '@/showcase/isShowcase'
 
 const LINK_GROUPS = [
   {
@@ -12,7 +13,7 @@ const LINK_GROUPS = [
       { label: 'Accessoires', to: '/accessoires' },
     ],
   },
-  {
+  !IS_SHOWCASE && {
     title: 'Mon compte',
     links: [
       { label: 'Suivi de commande', to: '/mes-commandes' },
@@ -20,7 +21,7 @@ const LINK_GROUPS = [
       { label: 'Favoris', to: '/favoris' },
     ],
   },
-]
+].filter(Boolean)
 
 export default function Footer() {
   return (

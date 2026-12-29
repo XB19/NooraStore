@@ -6,6 +6,7 @@
 .crumb{display:flex; flex-wrap:wrap; font-size:14px; color:var(--ink-soft);}
 .crumb a:hover{color:var(--gold-dark); text-decoration:underline;}
 .crumb .sep{margin:0 9px;}
+.page-error h1{margin-bottom:22px; font-size:32px;}
 .empty{color:var(--ink-soft);}
 .empty .btn{margin-top:18px;}
 

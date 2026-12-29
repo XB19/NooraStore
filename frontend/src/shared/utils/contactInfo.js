@@ -6,3 +6,8 @@ export const CONTACT = {
   email: 'contact@noorastore.tg',
   emailLink: 'mailto:contact@noorastore.tg',
 }
+
+/** Ouvre WhatsApp vers la boutique avec un message déjà rédigé. */
+export const whatsappMessageLink = (message) => `${CONTACT.whatsappLink}?text=${encodeURIComponent(message)}`
+
+export const whatsappOrderLink = (product) => whatsappMessageLink(`Bonjour, je souhaite commander : ${product.name}.`)

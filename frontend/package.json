@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:vitrine": "vite build --mode vitrine",
+    "export:vitrine": "node scripts/export-vitrine.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

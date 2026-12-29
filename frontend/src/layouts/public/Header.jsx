@@ -4,6 +4,8 @@ import { useAuth } from '@/features/auth/AuthContext'
 import { useCart } from '@/features/cart/CartContext'
 import { useFavorites } from '@/features/favorites/FavoritesContext'
 import Icon from '@/shared/components/Icon'
+import { CONTACT } from '@/shared/utils/contactInfo'
+import { IS_SHOWCASE } from '@/showcase/isShowcase'
 import MainNav from './MainNav'
 
 function SearchBar() {
@@ -45,11 +47,21 @@ function HeaderAction({ to, icon, label, count = 0 }) {
   )
 }
 
-export default function Header() {
+function AccountActions() {
   const { user } = useAuth()
   const { cart } = useCart()
   const { count: favoriteCount } = useFavorites()
 
+  return (
+    <>
+      <HeaderAction to={user ? '/mes-commandes' : '/compte/connexion'} icon="user" label={user ? 'Commandes' : 'Connexion'} />
+      <HeaderAction to="/favoris" icon="heart" label="Favoris" count={favoriteCount} />
+      <HeaderAction to="/panier" icon="bag" label="Panier" count={cart.itemCount} />
+    </>
+  )
+}
+
+export default function Header() {
   return (
     <header className="site-header">
       <div className="wrap">
@@ -57,9 +69,9 @@ export default function Header() {
         <MainNav />
         <SearchBar />
         <div className="head-actions">
-          <HeaderAction to={user ? '/mes-commandes' : '/compte/connexion'} icon="user" label={user ? 'Commandes' : 'Connexion'} />
-          <HeaderAction to="/favoris" icon="heart" label="Favoris" count={favoriteCount} />
-          <HeaderAction to="/panier" icon="bag" label="Panier" count={cart.itemCount} />
+          {IS_SHOWCASE
+            ? <a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer" className="head-action"><Icon name="chat" />Commander</a>
+            : <AccountActions />}
         </div>
       </div>
     </header>

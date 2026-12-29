@@ -84,6 +84,20 @@ cd frontend; npm run lint; npm run build
 
 Les tests du backend vident la base `DB_TEST_NAME` à chaque exécution.
 
+## Version vitrine (Vercel)
+
+Une version sans serveur ni base de données : catalogue intégré au site, commande et contact par WhatsApp.
+`vercel.json` contient toute la configuration ; chaque envoi sur `master` met le site à jour.
+
+Après une modification des produits, serveur démarré :
+
+```bash
+cd frontend
+npm run export:vitrine
+```
+
+puis envoyer sur GitHub `frontend/src/showcase/catalogue.json` et `frontend/public/img/catalogue/` (s'il existe).
+
 ## Docker
 
 ```powershell
