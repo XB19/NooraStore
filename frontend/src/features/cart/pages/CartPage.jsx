@@ -57,28 +57,25 @@ export default function CartPage() {
   return (
     <>
       <PageHeader title="Mon panier" breadcrumb={[{ label: 'Mon panier' }]} count={pluralize(cart.itemCount, 'article')} />
-      <section className="cartpage">
-        <div className="wrap">
-          {cart.items.length > 0 ? (
-            <>
-              <div className="cart-list">{cart.items.map((item) => <CartRow key={item.id} item={item} />)}</div>
-              <div className="cart-summary">
-                <span>Total</span>
-                <span className="cart-total">{formatPrice(cart.total)}</span>
-              </div>
-              <div className="cart-actions">
-                <Link to="/catalogue" className="btn btn-outline">Continuer mes achats</Link>
-                <Link to="/commander" className="btn btn-dark">Passer la commande</Link>
-              </div>
-            </>
-          ) : (
-            <>
-              <p style={{ color: 'var(--ink-soft)', marginBottom: 20 }}>Votre panier est vide pour le moment.</p>
-              <Link to="/catalogue" className="btn btn-dark">Voir le catalogue</Link>
-            </>
-          )}
-        </div>
-      </section>
+      <div className="wrap">
+        {cart.items.length > 0 ? (
+          <div className="split">
+            <div>{cart.items.map((item) => <CartRow key={item.id} item={item} />)}</div>
+            <div className="checkout-summary">
+              <h2>Récapitulatif</h2>
+              <div className="checkout-line"><span>Livraison</span><span>à convenir par téléphone</span></div>
+              <div className="checkout-line checkout-total"><span>Total</span><span className="cart-total">{formatPrice(cart.total)}</span></div>
+              <Link to="/commander" className="btn btn-dark">Passer la commande</Link>
+              <Link to="/catalogue" className="btn btn-outline">Continuer mes achats</Link>
+            </div>
+          </div>
+        ) : (
+          <div className="empty">
+            <p>Votre panier est vide pour le moment.</p>
+            <Link to="/catalogue" className="btn btn-dark">Voir le catalogue</Link>
+          </div>
+        )}
+      </div>
     </>
   )
 }

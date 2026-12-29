@@ -20,7 +20,7 @@ export default function CategoryListPage() {
         emptyMessage="Aucune catégorie pour le moment."
         renderRow={(category) => (
           <tr key={category.id}>
-            <td style={{ display: 'flex', alignItems: 'center', gap: 12 }}><Thumbnail src={category.imageUrl} /><b>{category.name}</b></td>
+            <td><div className="ap-namecell"><Thumbnail src={category.imageUrl} /><b>{category.name}</b></div></td>
             <td>{category.parentName || '—'}</td>
             <td><span className="ap-pill">{category.slug}</span></td>
             <td>{category.productCount}</td>

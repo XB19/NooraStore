@@ -2,12 +2,9 @@ import Breadcrumb from './Breadcrumb'
 
 export default function PageHeader({ title, breadcrumb, count }) {
   return (
-    <section className="cathead">
-      <div className="wrap">
-        <Breadcrumb items={breadcrumb} />
-        {title && <h1>{title}</h1>}
-        {count && <span className="count">{count}</span>}
-      </div>
-    </section>
+    <div className="page-head wrap">
+      <Breadcrumb items={breadcrumb} />
+      {title && <h1>{title}{count !== undefined && <span className="count">({count})</span>}</h1>}
+    </div>
   )
 }

@@ -16,17 +16,13 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="contact-form-card">
-      <span className="eyebrow">Écrivez-nous</span>
-      <h3>Envoyer un message</h3>
-      <form onSubmit={form.handleSubmit(submit, (error) => addFlash(error.message, 'error'))}>
-        <TextField label="Nom" autoComplete="name" required {...form.field('name')} />
-        <TextField label="Email" type="email" autoComplete="email" {...form.field('email')} />
-        <TextField label="Téléphone" type="tel" autoComplete="tel" {...form.field('phone')} />
-        <TextField label="Sujet" {...form.field('subject')} />
-        <TextAreaField label="Message" rows={5} required {...form.field('message')} />
-        <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={form.submitting}>Envoyer le message</button>
-      </form>
-    </div>
+    <form className="contact-form" onSubmit={form.handleSubmit(submit, (error) => addFlash(error.message, 'error'))}>
+      <TextField label="Nom" autoComplete="name" required {...form.field('name')} />
+      <TextField label="Email" type="email" autoComplete="email" {...form.field('email')} />
+      <TextField label="Téléphone" type="tel" autoComplete="tel" {...form.field('phone')} />
+      <TextField label="Sujet" {...form.field('subject')} />
+      <TextAreaField label="Message" rows={6} full required {...form.field('message')} />
+      <button type="submit" className="btn btn-dark" disabled={form.submitting}>Envoyer le message</button>
+    </form>
   )
 }

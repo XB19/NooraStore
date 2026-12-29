@@ -1,0 +1,79 @@
+/* En-tête, navigation et pied de page de la boutique. */
+
+/* ---------- barre d'annonce ---------- */
+.topbar{background:var(--ink); color:#fff; font-size:14px;}
+.topbar .wrap{display:flex; justify-content:space-between; align-items:center; gap:6px 24px; padding-top:8px; padding-bottom:8px;}
+.topbar p{color:var(--gold-light);}
+.topbar-account{display:flex; gap:20px; white-space:nowrap;}
+.topbar-account button{background:none; border:none;}
+.topbar-account a:hover, .topbar-account button:hover{color:var(--gold-light);}
+
+/* ---------- en-tête ---------- */
+.site-header{position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line);}
+.site-header .wrap{display:grid; grid-template-columns:auto 1fr 210px auto; align-items:center; gap:28px;}
+.brand-logo{height:76px; width:auto;}
+
+.searchbar{display:flex; align-items:center; background:var(--surface); border:1px solid transparent; border-radius:30px; padding:2px 2px 2px 16px;}
+.searchbar:focus-within{border-color:var(--gold); background:#fff;}
+.searchbar input{flex:1; min-width:0; border:none; outline:none; background:none; font:inherit; font-size:15px; color:var(--ink);}
+.searchbar button{display:grid; place-items:center; width:36px; height:36px; border:none; border-radius:50%; background:none;}
+.searchbar button:hover{background:var(--ink); color:#fff;}
+
+.head-actions{display:flex; gap:22px;}
+.head-action{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:13px;}
+.head-action .icon{width:24px; height:24px;}
+.head-action:hover{color:var(--gold-dark);}
+.head-count{position:absolute; top:-7px; right:-2px; min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:var(--gold-light); color:var(--ink); font-size:12px; font-weight:600; line-height:19px; text-align:center;}
+
+/* ---------- navigation ---------- */
+.site-nav > ul{display:flex; justify-content:center; gap:30px;}
+.site-nav li{position:relative;}
+.site-nav > ul > li > a{display:block; padding:31px 0 29px; border-bottom:2px solid transparent; font-weight:500; white-space:nowrap;}
+.site-nav > ul > li > a:hover, .site-nav > ul > li > a.is-active{border-bottom-color:var(--gold);}
+.site-nav .nav-promo{color:var(--danger);}
+.site-menu{position:absolute; top:100%; left:-20px; min-width:210px; padding:10px 0; background:#fff; border:1px solid var(--line); border-radius:0 0 var(--r-md) var(--r-md); box-shadow:0 14px 30px rgba(23,21,18,.1); visibility:hidden; opacity:0; transition:opacity .15s, visibility .15s;}
+.site-nav li:hover > .site-menu, .site-nav li:focus-within > .site-menu{visibility:visible; opacity:1;}
+.site-menu a{display:block; padding:8px 20px;}
+.site-menu a:hover{background:var(--surface); color:var(--gold-dark);}
+
+/* ---------- pied de page ---------- */
+.site-footer{margin-top:88px; background:var(--ink); color:#d9d4cb; font-size:15px;}
+.site-footer .wrap{padding-top:56px; padding-bottom:26px;}
+.foot-grid{display:grid; grid-template-columns:1.7fr 1fr 1fr 1.2fr; gap:44px;}
+.foot-grid h2{font-size:18px; color:#fff; margin-bottom:14px;}
+.foot-grid li{margin-bottom:9px;}
+.foot-grid a:hover{color:var(--gold-light);}
+.foot-about p{max-width:310px; margin-top:12px;}
+.foot-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; margin-top:44px; padding-top:20px; border-top:1px solid #3a352e; font-size:14px;}
+
+.wa-float{position:fixed; right:24px; bottom:24px; z-index:60; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#1fa855; box-shadow:0 6px 18px rgba(23,21,18,.25);}
+
+/* Au-dessus du bouton WhatsApp ; n'apparaît qu'après avoir défilé. */
+.to-top{position:fixed; right:28px; bottom:90px; z-index:60; display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--gold); border-radius:50%; background:#fff; color:var(--ink); box-shadow:0 6px 18px rgba(23,21,18,.18); visibility:hidden; opacity:0; transform:translateY(12px); transition:opacity .25s, transform .25s, visibility .25s, background .2s, color .2s;}
+.to-top.is-visible{visibility:visible; opacity:1; transform:none;}
+.to-top:hover{background:var(--ink); color:var(--gold-light);}
+
+@media(max-width:1180px){
+  .site-header .wrap{grid-template-columns:auto 1fr auto; gap:0 28px;}
+  .site-header .searchbar{justify-self:end; width:min(100%, 320px);}
+  .site-nav{grid-column:1 / -1; order:4;}
+  .site-nav > ul > li > a{padding:11px 0 10px;}
+}
+@media(max-width:760px){
+  .topbar .wrap{flex-direction:column; text-align:center;}
+  .site-header{position:static;}
+  .site-header .wrap{grid-template-columns:1fr auto; gap:0 14px;}
+  .site-header .searchbar{grid-column:1 / -1; order:3; width:100%;}
+  .brand-logo{height:64px;}
+  .head-actions{gap:20px;}
+  .site-nav{margin:4px -18px 0; padding:0 18px; overflow-x:auto;}
+  .site-nav > ul{justify-content:flex-start; gap:26px; width:max-content;}
+  .site-menu{display:none;}
+  .foot-grid{grid-template-columns:1fr 1fr; gap:32px 24px;}
+  .foot-about{grid-column:1 / -1;}
+  .wa-float{right:16px; bottom:16px;}
+  .to-top{right:20px; bottom:80px;}
+}
+@media(max-height:560px){
+  .site-header{position:static;}
+}

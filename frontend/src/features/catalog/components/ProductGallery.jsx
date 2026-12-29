@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ProductBadges from './ProductBadges'
 
 export default function ProductGallery({ product }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -6,10 +7,10 @@ export default function ProductGallery({ product }) {
   const active = images[activeIndex]
 
   return (
-    <div className="pd-gallery">
+    <div className={images.length > 1 ? 'pd-gallery' : 'pd-gallery is-single'}>
       <div className="pd-main">
         {active && <img src={active.url} alt={active.altText || product.name} />}
-        {product.badge && <span className="pbadge">{product.badge}</span>}
+        <ProductBadges product={product} />
       </div>
       {images.length > 1 && (
         <div className="pd-thumbs">

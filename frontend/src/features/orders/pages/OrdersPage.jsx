@@ -18,7 +18,7 @@ function OrderCard({ order }) {
       </div>
       <div className="order-card-foot">
         <span>{order.paymentMethodLabel}</span>
-        <span className="cart-total">{formatPrice(order.total)}</span>
+        <b>{formatPrice(order.total)}</b>
       </div>
     </div>
   )
@@ -32,15 +32,15 @@ export default function OrdersPage() {
   return (
     <>
       <PageHeader title="Mes commandes" breadcrumb={[{ label: 'Mes commandes' }]} />
-      <section className="orderspage">
+      <section>
         <div className="wrap">
           {orders.length > 0 ? (
             <div className="order-list">{orders.map((order) => <OrderCard key={order.id} order={order} />)}</div>
           ) : (
-            <>
-              <p style={{ color: 'var(--ink-soft)', marginBottom: 20 }}>Vous n'avez pas encore passé de commande.</p>
+            <div className="empty">
+              <p>Vous n'avez pas encore passé de commande.</p>
               <Link to="/catalogue" className="btn btn-dark">Voir le catalogue</Link>
-            </>
+            </div>
           )}
         </div>
       </section>

@@ -29,17 +29,17 @@ export default function CheckoutPage() {
   return (
     <>
       <PageHeader title="Passer la commande" breadcrumb={[{ label: 'Mon panier', to: '/panier' }, { label: 'Commander' }]} />
-      <section className="checkoutpage">
-        <div className="wrap checkout-grid">
+      <section>
+        <div className="wrap split">
           <form className="authcard" onSubmit={form.handleSubmit(submit, (e) => addFlash(e.message, 'error'))}>
             <TextField label="Nom complet" autoComplete="name" required {...form.field('fullName')} />
             <TextField label="Téléphone" type="tel" autoComplete="tel" placeholder="+228 90 00 00 00" required {...form.field('phone')} />
             <TextField label="Adresse de livraison" autoComplete="street-address" placeholder="Quartier, rue, ville" required {...form.field('address')} />
             <SelectField label="Mode de paiement" options={PAYMENT_METHODS} {...form.field('paymentMethod')} />
-            <p style={{ fontSize: 12.5, color: 'var(--ink-soft)', marginBottom: 18 }}>
+            <p className="empty" style={{ marginBottom: 20 }}>
               Aucun paiement n'est prélevé en ligne. Nous vous contactons par téléphone ou WhatsApp pour confirmer le règlement Flooz, T-Money ou carte virtuelle.
             </p>
-            <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={form.submitting}>Valider ma commande</button>
+            <button type="submit" className="btn btn-dark btn-block" disabled={form.submitting}>Valider ma commande</button>
           </form>
           <OrderSummary title="Récapitulatif" lines={cart.items} total={cart.total} />
         </div>

@@ -39,7 +39,7 @@ export default function ProductListPage() {
             <Link key={slug} to={`?${new URLSearchParams(filterParams(slug, query))}`} className={slug === category ? 'is-active' : undefined}>{name}</Link>
           ))}
         </div>
-        <form onSubmit={handleSearch} className="searchbar" role="search" style={{ maxWidth: 280 }}>
+        <form onSubmit={handleSearch} className="searchbar" role="search">
           <Icon name="search" />
           <input type="text" value={search} aria-label="Rechercher un produit" placeholder="Rechercher un produit…" onChange={(e) => setSearch(e.target.value)} />
         </form>
@@ -51,10 +51,10 @@ export default function ProductListPage() {
         emptyMessage="Aucun produit ne correspond à cette recherche."
         renderRow={(product) => (
           <tr key={product.id}>
-            <td style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <td><div className="ap-namecell">
               <Thumbnail src={product.imageUrl} />
               <Link to={`/gestion/produits/${product.id}/modifier`} style={{ fontWeight: 600 }}>{product.name}</Link>
-            </td>
+            </div></td>
             <td>{product.categoryName}</td>
             <td>
               {formatPrice(product.price)}

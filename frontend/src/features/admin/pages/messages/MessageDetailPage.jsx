@@ -59,7 +59,7 @@ export default function MessageDetailPage() {
             <button type="button" className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', marginBottom: 10 }} onClick={toggleRead}>
               {message.read ? 'Marquer comme non lu' : 'Marquer comme lu'}
             </button>
-            <Link to={`/gestion/messages/${id}/supprimer`} className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', color: 'var(--rust)', borderColor: 'var(--rust)' }}>
+            <Link to={`/gestion/messages/${id}/supprimer`} className="btn btn-outline" style={{ width: '100%', justifyContent: 'center', color: 'var(--danger)', borderColor: 'var(--danger)' }}>
               Supprimer le message
             </Link>
           </div>

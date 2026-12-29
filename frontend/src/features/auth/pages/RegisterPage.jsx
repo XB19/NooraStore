@@ -26,7 +26,7 @@ export default function RegisterPage() {
         <TextField label="Téléphone" type="tel" autoComplete="tel" {...form.field('phone')} />
         <TextField label="Mot de passe" type="password" autoComplete="new-password" required {...form.field('password')} />
         <TextField label="Confirmer le mot de passe" type="password" autoComplete="new-password" required {...form.field('passwordConfirmation')} />
-        <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={form.submitting}>Créer mon compte</button>
+        <button type="submit" className="btn btn-dark btn-block" disabled={form.submitting}>Créer mon compte</button>
       </form>
       <p className="authswitch">Déjà client ? <Link to={`/compte/connexion?${searchParams}`}>Se connecter</Link></p>
     </AuthCard>

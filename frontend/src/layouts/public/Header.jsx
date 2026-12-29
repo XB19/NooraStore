@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/features/auth/AuthContext'
-import { useLogout } from '@/features/auth/useLogout'
 import { useCart } from '@/features/cart/CartContext'
 import { useFavorites } from '@/features/favorites/FavoritesContext'
 import Icon from '@/shared/components/Icon'
+import MainNav from './MainNav'
 
 function SearchBar() {
   const navigate = useNavigate()
@@ -23,50 +23,43 @@ function SearchBar() {
 
   return (
     <form className="searchbar" role="search" onSubmit={handleSubmit}>
-      <Icon name="search" />
       <input
         type="text"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        aria-label="Rechercher"
-        placeholder="Rechercher un tissu, une tenue, un accessoire…"
+        aria-label="Rechercher un produit"
+        placeholder="Rechercher…"
       />
+      <button type="submit" aria-label="Lancer la recherche"><Icon name="search" /></button>
     </form>
   )
 }
 
-function Count({ value }) {
-  return value > 0 && <span className="head-count">{value}</span>
+function HeaderAction({ to, icon, label, count = 0 }) {
+  return (
+    <Link to={to} className="head-action">
+      <Icon name={icon} />
+      {label}
+      {count > 0 && <span className="head-count">{count}</span>}
+    </Link>
+  )
 }
 
 export default function Header() {
-  const { user, isAdmin } = useAuth()
+  const { user } = useAuth()
   const { cart } = useCart()
   const { count: favoriteCount } = useFavorites()
-  const logout = useLogout()
 
   return (
-    <header>
-      <div className="inner wrap" style={{ paddingLeft: 0, paddingRight: 0 }}>
-        <div className="brand">
-          <Link to="/" className="brand-logo-link">
-            <img src="/img/noora-logo.png" alt="Noora Store" className="brand-logo" />
-          </Link>
-        </div>
+    <header className="site-header">
+      <div className="wrap">
+        <Link to="/"><img src="/img/noora-logo.png" alt="Noora Store, accueil" className="brand-logo" /></Link>
+        <MainNav />
         <SearchBar />
         <div className="head-actions">
-          <Link to="/favoris"><Icon name="heart" />Favoris<Count value={favoriteCount} /></Link>
-          <Link to="/panier"><Icon name="bag" />Panier<Count value={cart.itemCount} /></Link>
-          {user ? (
-            <>
-              {isAdmin && <Link to="/gestion">Gestion</Link>}
-              <Link to="/mes-commandes">Bonjour, {user.username}</Link>
-              <div className="logout-form"><button type="button" onClick={logout}>Déconnexion</button></div>
-            </>
-          ) : (
-            <Link to="/compte/connexion">Connexion</Link>
-          )}
-          <Link to="/catalogue" className="btn btn-dark">Commander</Link>
+          <HeaderAction to={user ? '/mes-commandes' : '/compte/connexion'} icon="user" label={user ? 'Commandes' : 'Connexion'} />
+          <HeaderAction to="/favoris" icon="heart" label="Favoris" count={favoriteCount} />
+          <HeaderAction to="/panier" icon="bag" label="Panier" count={cart.itemCount} />
         </div>
       </div>
     </header>

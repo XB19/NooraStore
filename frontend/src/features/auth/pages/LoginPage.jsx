@@ -25,7 +25,7 @@ export default function LoginPage() {
       <form onSubmit={form.handleSubmit(submit, setError)}>
         <TextField label="Nom d'utilisateur" autoComplete="username" required {...form.field('username')} />
         <TextField label="Mot de passe" type="password" autoComplete="current-password" required {...form.field('password')} />
-        <button type="submit" className="btn btn-dark" style={{ width: '100%' }} disabled={form.submitting}>Se connecter</button>
+        <button type="submit" className="btn btn-dark btn-block" disabled={form.submitting}>Se connecter</button>
       </form>
       <p className="authswitch">Pas encore de compte ? <Link to={`/compte/inscription?${searchParams}`}>Créer un compte</Link></p>
     </AuthCard>

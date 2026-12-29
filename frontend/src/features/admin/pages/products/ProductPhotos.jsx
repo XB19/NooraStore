@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useFlash } from '@/shared/context/FlashContext'
 import { adminApi } from '../../adminApi'
 
-const DELETE_STYLE = { background: 'none', border: 'none', color: 'var(--rust)', fontSize: 11 }
+const DELETE_STYLE = { background: 'none', border: 'none', color: 'var(--danger)', fontSize: 11 }
 
 export default function ProductPhotos({ product }) {
   const { addFlash } = useFlash()

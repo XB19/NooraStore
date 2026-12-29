@@ -25,7 +25,7 @@ export default function DeleteConfirmation({ kicker, title, children, onConfirm,
       <div className="ap-panel" style={{ maxWidth: 520 }}>
         <p style={{ marginBottom: 20 }}>{children}</p>
         <div style={{ display: 'flex', gap: 12 }}>
-          <button type="button" className="btn btn-dark" style={{ background: 'var(--rust)' }} disabled={deleting} onClick={handleDelete}>Supprimer définitivement</button>
+          <button type="button" className="btn btn-dark" style={{ background: 'var(--danger)' }} disabled={deleting} onClick={handleDelete}>Supprimer définitivement</button>
           <Link to={backTo} className="btn btn-outline">Annuler</Link>
         </div>
       </div>

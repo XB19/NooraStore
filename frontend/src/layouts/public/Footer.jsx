@@ -6,50 +6,39 @@ const LINK_GROUPS = [
     title: 'Boutique',
     links: [
       { label: 'Tissus', to: '/tissus' },
-      { label: 'Vêtements homme', to: '/vetements-homme' },
       { label: 'Vêtements femme', to: '/vetements-femme' },
+      { label: 'Vêtements homme', to: '/vetements-homme' },
       { label: 'Vêtements enfants', to: '/vetements-enfants' },
       { label: 'Accessoires', to: '/accessoires' },
     ],
   },
   {
-    title: 'Services',
+    title: 'Mon compte',
     links: [
       { label: 'Suivi de commande', to: '/mes-commandes' },
       { label: 'Panier', to: '/panier' },
       { label: 'Favoris', to: '/favoris' },
-      { label: 'Carte virtuelle', to: '/#cardapp' },
     ],
   },
 ]
 
 export default function Footer() {
   return (
-    <footer>
+    <footer className="site-footer">
       <div className="wrap">
-        <p className="foot-tagline">« Noora » — un fil qui relie le tissu, le geste et la personne qui le porte.</p>
         <div className="foot-grid">
-          <div>
-            <div className="brand" style={{ marginBottom: 14 }}>
-              <img src="/img/noora-logo.png" alt="Noora Store" className="brand-logo brand-logo-footer" />
-            </div>
-            <p style={{ fontSize: 13, maxWidth: 260, opacity: 0.8 }}>
-              Boutique de tissus, vêtements (homme, femme, enfants) et accessoires, en ligne et à Lomé.
-            </p>
-            <div className="foot-mm">
-              <span className="mm-pill">Flooz</span>
-              <span className="mm-pill">T-Money</span>
-              <span className="mm-pill">Carte virtuelle</span>
-            </div>
+          <div className="foot-about">
+            <img src="/img/noora-logo.png" alt="" className="brand-logo" />
+            <p>Boutique de tissus, vêtements et accessoires, en ligne et à Lomé.</p>
           </div>
           {LINK_GROUPS.map((group) => (
             <div key={group.title}>
-              <h5>{group.title}</h5>
+              <h2>{group.title}</h2>
               <ul>{group.links.map((link) => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}</ul>
             </div>
           ))}
           <div>
-            <h5>Contact</h5>
+            <h2>Contact</h2>
             <ul>
               <li><a href={CONTACT.phoneLink}>{CONTACT.phone}</a></li>
               <li><a href={CONTACT.whatsappLink} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
@@ -59,7 +48,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <span>© {new Date().getFullYear()} Noora Store — Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} Noora Store. Tous droits réservés.</span>
+          <span>Flooz, T-Money, carte virtuelle Noora</span>
         </div>
       </div>
     </footer>

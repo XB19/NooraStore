@@ -4,7 +4,7 @@ import { formatPrice } from '@/shared/utils/format'
 export default function OrderSummary({ title, lines, total }) {
   return (
     <div className="checkout-summary">
-      {title && <h3>{title}</h3>}
+      {title && <h2>{title}</h2>}
       {lines.map((line) => (
         <div className="checkout-line" key={line.id}>
           <span>{line.quantity} × {line.name}</span>

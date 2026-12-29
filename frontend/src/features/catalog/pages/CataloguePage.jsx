@@ -11,6 +11,9 @@ export default function CataloguePage() {
 
   if (!products) return <PageStatus error={error} />
 
-  const title = query ? `Résultats pour « ${query} »` : 'Tout le catalogue'
+  let title = 'Tout le catalogue'
+  if (query) title = `Résultats pour « ${query} »`
+  else if (searchParams.has('promo')) title = 'Promotions'
+
   return <ProductListing title={title} breadcrumb={[{ label: title }]} products={products} />
 }
